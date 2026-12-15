@@ -1,0 +1,291 @@
+/* One stylesheet for every page. No scripts, no fonts to fetch: the text is
+   set in whatever the reader's system reads in. */
+
+:root {
+    color-scheme: light dark;
+    --ground: #ffffff;
+    --ink: #14171a;
+    --quiet: #5b6470;
+    --rule: #e3e7eb;
+    --accent: #08769f;
+    --edge: clamp(1.25rem, 10vw, 9rem);
+    --measure: 38rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ground: #15181c;
+        --ink: #eceef1;
+        --quiet: #a0a8b3;
+        --rule: #2a2f36;
+        --accent: #36bffa;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+
+:lang(ja) {
+    font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+}
+
+body:lang(ja) {
+    line-height: 1.9;
+}
+
+a {
+    color: var(--accent);
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* The bar: the name, the two pages, and the other language at the far end. */
+
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1.5rem var(--edge) 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.bar a {
+    color: var(--quiet);
+    text-decoration: none;
+}
+
+.bar a:hover {
+    color: var(--ink);
+}
+
+.bar a[aria-current="page"] {
+    color: var(--ink);
+}
+
+.bar .name {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.bar .other-language {
+    margin-inline-start: auto;
+}
+
+/* The page: one column that keeps to the left, as a transcript does. */
+
+main {
+    padding: 2.5rem var(--edge) 4rem;
+}
+
+main > * {
+    max-width: var(--measure);
+}
+
+h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    margin: 3rem 0 0.75rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+:lang(ja) :is(h1, h2) {
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+p,
+ul,
+ol {
+    margin: 0 0 1rem;
+}
+
+/* Headings break where a phrase ends; running text fills its lines. */
+h1,
+h2,
+h3,
+.caption .translated {
+    text-wrap: balance;
+}
+
+:lang(ja) {
+    line-break: strict;
+}
+
+:lang(ja) :is(h1, h2, h3) {
+    word-break: auto-phrase;
+}
+
+ul,
+ol {
+    padding-inline-start: 1.4em;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+/* What a page says first, in a line or two. */
+.lead {
+    font-size: 1.375rem;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+:lang(ja) .lead {
+    line-height: 1.75;
+}
+
+.dated {
+    color: var(--quiet);
+    font-size: 1rem;
+}
+
+/* The address, where someone came for it. */
+.address {
+    font-size: clamp(1.375rem, 1rem + 2vw, 1.875rem);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+    margin: 0 0 1rem;
+}
+
+/* What went wrong, and beside it what to do. */
+.fixes {
+    margin: 0;
+    max-width: 46rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.fixes > div {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+}
+
+.fixes dt {
+    font-weight: 650;
+}
+
+.fixes dd {
+    margin: 0;
+}
+
+@media (max-width: 44rem) {
+    .fixes > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The home page opens as Luma's page does: a line as it was said, and under
+   it the same line in another language. */
+.caption {
+    margin: 2rem 0 3rem;
+    max-width: 46rem;
+}
+
+.caption h1 {
+    font-size: clamp(2.25rem, 1.25rem + 4.5vw, 4rem);
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+}
+
+.caption:lang(ja) h1 {
+    line-height: 1.3;
+}
+
+.caption .translated {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(1.375rem, 0.9rem + 2.2vw, 2.25rem);
+    line-height: 1.35;
+    font-weight: 500;
+}
+
+.caption .translated:lang(en) {
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+/* The foot: the same two pages, and whose marks the names are. */
+
+footer {
+    padding: 1.5rem var(--edge) 3rem;
+    border-top: 1px solid var(--rule);
+    color: var(--quiet);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+footer > * {
+    max-width: 46rem;
+}
+
+footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+footer a {
+    color: var(--quiet);
+}
+
+footer a:hover {
+    color: var(--ink);
+}
+
+footer p {
+    margin: 0 0 0.5rem;
+}
+
+@media print {
+    .bar,
+    footer nav {
+        display: none;
+    }
+}
